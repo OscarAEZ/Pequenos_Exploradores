@@ -3,7 +3,7 @@
 -- Equipo 14 - Ingeniería de Software
 -- U3-E1: Creación de la base de datos
 -- Basado en el modelo corregido de U2-E2
--- Actualización por la profesora: fechaComunicacion en Aviso
+-- Actualización: fechaComunicacion en Aviso
 
 CREATE DATABASE IF NOT EXISTS pequenos_exploradores
 CHARACTER SET utf8mb4
@@ -94,5 +94,4 @@ CREATE TABLE IF NOT EXISTS AutorizacionRetiro (
     CONSTRAINT fk_autorizacion_persona
         FOREIGN KEY (idPersonaAutorizada)
         REFERENCES PersonaAutorizada(idPersonaAutorizada)
-) ENGINE=InnoDB; 
-
+) ENGINE=InnoDB;
