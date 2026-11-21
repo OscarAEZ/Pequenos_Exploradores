@@ -1,13 +1,10 @@
 # Sistema de Gestión de la Guardería «Pequeños Exploradores»
 
-**Ingeniería de Software — Unidad 3, Evidencias 1 y 2**
-
+**Ingeniería de Software — Unidad 3, Evidencias 1 y 2**  
 **Equipo 14**
 
 ### Integrantes
-
 - Ayala Esquivel Oscar Zabdiel
-
 - Salazar Paredes Alejandro
 
 ---
@@ -81,161 +78,162 @@ Pequenos_Exploradores/
 **Descripción de las carpetas principales:**
 
 - `app/database/`: contiene la conexión de Python con MySQL.
-
 - `app/interfaces/`: contiene las ventanas y componentes gráficos del sistema.
-
 - `app/interfaces/recursos_guarderia/`: almacena imágenes, iconos y recursos visuales.
-
 - `app/services/`: contiene las operaciones del sistema y las consultas SQL.
-
 - `database/`: contiene los scripts para crear las tablas y preparar los datos de demostración.
-
 - `docs/`: almacena documentación relacionada con el proyecto.
 
 ## 4. Requisitos para ejecutar el proyecto
 
-Para utilizar el sistema en otra computadora se necesita:
+Para instalar y ejecutar el sistema en otra computadora se necesita:
 
-- Python 3.13.
-
-- MySQL Server.
-
-- MySQL Workbench.
-
-- Visual Studio Code (recomendado).
-
-- Las dependencias registradas en `requirements.txt`.
+- Windows 10 u 11 de 64 bits.
+- Python 3.13.7 de 64 bits.
+- MySQL Server instalado y en ejecución.
+- MySQL Workbench (recomendado para ejecutar los scripts SQL).
+- Visual Studio Code (recomendado; puede utilizarse otro editor).
+- Conexión a internet para instalar Python y las dependencias.
 
 También se requiere contar con acceso a la base de datos local y configurar correctamente sus credenciales.
 
-## 5. Preparación del entorno de desarrollo
+### Nota sobre Visual Studio Code
 
-### Paso 1. Descargar el proyecto
+La extensión **Python**, de Microsoft, se puede instalar desde el apartado Extensiones (`Ctrl + Shift + X`), pero no sustituye la instalación de Python. Primero se debe instalar el intérprete siguiendo el apartado 5.1.
 
-Clonar el repositorio de GitHub o descargarlo como archivo ZIP.
+## 5. Guía de instalación y preparación del proyecto
 
-Abrir la carpeta principal `Pequenos_Exploradores` desde Visual Studio Code.
+### 5.1. Instalar Python 3.13.7
 
-### Paso 2. Crear el entorno virtual
+Esta instalación debe realizarse antes de abrir el proyecto.
 
-Abrir una terminal de PowerShell y ejecutar:
+1. Abrir la página oficial de Python 3.13.7:  
+   https://www.python.org/downloads/release/python-3137/
 
-```powershell
+2. Bajar hasta la tabla de archivos y, en la sección Windows, elegir **Windows installer (64-bit)**.
 
-py -m venv .venv
+   Nombre del archivo: `python-3.13.7-amd64.exe`.
 
-```
+   **Importante:** no descargar “Windows embeddable package”; se necesita el instalador normal de 64 bits.
 
-### Paso 3. Activar el entorno virtual
+3. Ejecutar `python-3.13.7-amd64.exe`.
+4. En la primera ventana, marcar **Add python.exe to PATH** (casilla inferior).
+5. Pulsar **Install Now** y esperar a que termine.
+6. Cerrar y abrir una terminal nueva. Si Visual Studio Code estaba abierto, cerrar y volver a abrir la terminal.
+7. Comprobar la instalación ejecutando:
 
-```powershell
+   ```powershell
+   py -3.13 --version
+   python --version
+   ```
 
-.\\.venv\Scripts\Activate.ps1
+   Ambos comandos deben indicar Python 3.13.7.
 
-```
-
-Si PowerShell bloquea la activación, ejecutar:
-
-```powershell
-
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-
-```
-
-Después repetir el comando de activación.
-
-### Paso 4. Instalar las dependencias
-
-Con el entorno virtual activado, ejecutar:
+**Alternativa con WinGet:** si está disponible, se puede intentar la instalación desde la terminal:
 
 ```powershell
-
-python -m pip install --upgrade pip
-
+winget install -e --id Python.Python.3.13 --source winget --accept-package-agreements --accept-source-agreements
 ```
 
-Posteriormente:
+Nota: WinGet puede instalar una actualización de Python 3.13 y no necesariamente la versión exacta 3.13.7. Para igualar el entorno del proyecto, se recomienda utilizar el instalador oficial del paso 1.
 
-```powershell
+### 5.2. Abrir y preparar el proyecto
 
-python -m pip install -r requirements.txt
+1. Descargar el proyecto como archivo ZIP y descomprimirlo.
+2. Abrir Visual Studio Code.
+3. Seleccionar **Archivo > Abrir carpeta**.
+4. Seleccionar la carpeta principal `Pequenos_Exploradores`, es decir, la que contiene `requirements.txt`, `app` y `database`.
+5. Abrir **Terminal > Nueva terminal** y utilizar PowerShell. La terminal debe estar ubicada en la carpeta principal del proyecto.
+6. Crear el entorno virtual:
 
-```
+   ```powershell
+   py -3.13 -m venv .venv
+   ```
+
+7. Para evitar el bloqueo de ejecución de scripts de PowerShell en esa terminal, ejecutar:
+
+   ```powershell
+   Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force
+   ```
+
+8. Activar el entorno virtual:
+
+   ```powershell
+   .\.venv\Scripts\Activate.ps1
+   ```
+
+   Debe aparecer `(.venv)` al inicio de la línea de la terminal.
+
+9. Actualizar pip e instalar las dependencias:
+
+   ```powershell
+   python -m pip install --upgrade pip
+   python -m pip install -r requirements.txt
+   ```
+
+10. Pillow está incluido en `requirements.txt`. Si se necesita instalarlo o reparar su instalación, ejecutar:
+
+    ```powershell
+    python -m pip install Pillow
+    ```
+
+11. Comprobar Pillow:
+
+    ```powershell
+    python -c "from PIL import Image; print('Pillow instalado correctamente')"
+    ```
 
 Este procedimiento instala las bibliotecas necesarias para ejecutar la aplicación.
 
-## 6. Creación de la base de datos
+## 6. Instalación y creación de la base de datos
 
 La base de datos del proyecto se llama `pequenos_exploradores`.
 
-Su estructura se desarrolló tomando como referencia el modelo relacional corregido de la Unidad 2, Evidencia 2.
-
-El modelo relacional contempla las siguientes ocho tablas:
+Su estructura se desarrolló tomando como referencia el modelo relacional corregido de la Unidad 2, Evidencia 2. El modelo relacional contempla las siguientes ocho tablas:
 
 1. `Tutor`
-
 2. `Menor`
-
 3. `TutorMenor`
-
 4. `Recepcionista`
-
 5. `Educadora`
-
 6. `Aviso`
-
 7. `PersonaAutorizada`
-
 8. `AutorizacionRetiro`
 
 Adicionalmente, se utiliza la tabla `Usuario` para administrar las cuentas de acceso al sistema.
 
-### Procedimiento de creación
+### 6.1. Instalar y configurar MySQL
 
-1. Abrir MySQL Workbench.
+1. Instalar MySQL Server (no viene incluido en este ZIP) e iniciar el servicio.
+2. Abrir MySQL Workbench y conectarse al servidor local con el usuario y la contraseña creados en esa computadora.
+3. Ejecutar los archivos SQL del proyecto en este orden:
 
-2. Conectarse al servidor MySQL local.
+   1. `database/schema.sql`
+   2. `database/datos_prueba.sql`
+   3. `database/usuarios.sql`
 
-3. Abrir el archivo `database/schema.sql`.
+4. Confirmar que exista la base de datos `pequenos_exploradores`.
+5. Actualizar la lista de esquemas en MySQL Workbench y comprobar que la base de datos esté disponible.
 
-4. Ejecutar las instrucciones para crear la base de datos y sus tablas.
-
-5. Ejecutar `database/usuarios.sql` para preparar la tabla de usuarios, si todavía no está incluida en el esquema principal.
-
-6. Ejecutar `database/datos_prueba.sql` para insertar los registros ficticios.
-
-7. Actualizar la lista de esquemas y comprobar que la base de datos esté disponible.
+El diseño utiliza claves primarias y foráneas para mantener la integridad de los datos. En particular, la tabla `Aviso` utiliza una relación compuesta con `TutorMenor`, permitiendo validar que el tutor esté relacionado con el menor al que corresponde el aviso.
 
 Para verificar la creación se puede ejecutar:
 
 ```sql
-
 USE pequenos_exploradores;
-
 SHOW TABLES;
-
 ```
 
-El diseño utiliza claves primarias y foráneas para mantener la integridad de los datos.
-
-En particular, la tabla `Aviso` utiliza una relación compuesta con `TutorMenor`, permitiendo validar que el tutor esté relacionado con el menor al que corresponde el aviso.
-
-## 7. Datos ficticios para las pruebas
+### 6.2. Datos ficticios para las pruebas
 
 El archivo `database/datos_prueba.sql` contiene registros de demostración utilizados durante el desarrollo y las pruebas del sistema.
 
 Entre ellos se encuentran:
 
-- Menor ficticio A.
-
-- Menor ficticio B.
-
+- Menores ficticios.
 - Tutores ficticios.
-
 - Recepcionistas y educadoras.
-
 - Avisos e indicaciones.
-
 - Personas autorizadas y sus estados de autorización.
 
 Estos registros permiten probar las operaciones sin utilizar información personal real.
@@ -243,125 +241,89 @@ Estos registros permiten probar las operaciones sin utilizar información person
 Para comprobar los menores registrados se puede ejecutar:
 
 ```sql
-
 USE pequenos_exploradores;
 
 SELECT idMenor, nombreCompleto
-
 FROM Menor
-
 ORDER BY idMenor;
-
 ```
 
-## 8. Configuración de la conexión con MySQL
+## 7. Configuración de la conexión con MySQL
 
 El sistema utiliza variables de entorno para establecer la conexión con MySQL.
 
-En la carpeta principal se encuentra el archivo `.env.example`.
-
-Se debe copiar este archivo, crear una copia llamada `.env` y completar los datos correspondientes al servidor local.
+En la carpeta principal del proyecto se encuentra el archivo `.env.example`. Se debe copiar este archivo y nombrar la copia `.env`. Después, editarlo con los datos de la instalación local.
 
 Ejemplo:
 
 ```dotenv
-
 DB_HOST=127.0.0.1
-
-DB_PORT=3305
-
+DB_PORT=3306
 DB_USER=root
-
-DB_PASSWORD=TU_CONTRASEÑA
-
+DB_PASSWORD=TU_CONTRASEÑA_DE_MYSQL
 DB_NAME=pequenos_exploradores
-
 ```
+
+El puerto `3306` es habitual, pero debe coincidir con el configurado en MySQL. Si se utiliza otro puerto (por ejemplo, `3305`), se debe cambiar el valor de `DB_PORT`.
 
 **Importante:**
 
-- El puerto `3305` corresponde al entorno local utilizado durante el desarrollo.
-
-- En otra computadora debe configurarse el puerto real del servidor MySQL.
-
-- El usuario y la contraseña deben corresponder a una cuenta válida.
-
+- El usuario y la contraseña deben corresponder a una cuenta válida de MySQL en esa computadora.
 - El archivo `.env` contiene información privada y no debe publicarse en GitHub.
-
+- No compartir el archivo `.env` ni sus contraseñas.
 - El repositorio solamente debe incluir `.env.example`, sin credenciales reales.
+- Cada computadora debe configurar su propia conexión local.
 
-## 9. Creación de cuentas de usuario
+## 8. Creación de cuentas de usuario
 
 El sistema cuenta con un módulo para crear cuentas de acceso para los dos roles disponibles:
 
 - Recepcionista.
-
 - Educadora.
 
-Para crear una cuenta se debe ejecutar desde la carpeta principal del proyecto, con el entorno virtual activado:
+Con MySQL iniciado, la base de datos preparada, `.env` configurado y el entorno virtual activo (`.venv`), ejecutar desde la carpeta principal del proyecto:
 
 ```powershell
-
 python -m app.crear_usuario
-
 ```
 
 El programa solicitará:
 
 1. Seleccionar el tipo de usuario.
-
 2. Elegir el registro de la recepcionista o educadora correspondiente.
-
 3. Escribir un nombre de usuario de al menos cuatro caracteres.
-
 4. Introducir una contraseña de al menos ocho caracteres.
-
 5. Confirmar la contraseña.
 
-Una vez completado el procedimiento, el sistema registra la cuenta y permite utilizarla para iniciar sesión.
+Una vez completado el procedimiento, el sistema registra la cuenta y permite utilizarla para iniciar sesión. Las cuentas se relacionan con los registros existentes de recepción y educadoras en la base de datos.
 
-Las cuentas se relacionan con los registros existentes de recepción y educadoras en la base de datos.
-
-## 10. Ejecución de la aplicación
+## 9. Ejecución de la aplicación
 
 Antes de iniciar el sistema se debe comprobar que:
 
-- El entorno virtual esté activado.
-
+- El entorno virtual esté activado y aparezca `(.venv)` en la terminal.
 - Las dependencias estén instaladas.
-
 - MySQL Server se encuentre en ejecución.
-
-- La base de datos esté creada.
-
+- La base de datos esté creada y tenga los datos necesarios.
 - El archivo `.env` esté configurado correctamente.
-
 - Exista una cuenta de usuario registrada.
 
-Para iniciar la aplicación se ejecuta:
+Para iniciar la aplicación, ejecutar desde la carpeta principal del proyecto:
 
 ```powershell
-
 python -m app.main
-
 ```
 
-Se abrirá la ventana de inicio de sesión de «Pequeños Exploradores».
-
-Después de introducir las credenciales, el sistema identifica el rol del usuario y muestra la interfaz correspondiente.
+Debe abrirse la ventana de inicio de sesión de «Pequeños Exploradores». Después de introducir las credenciales, el sistema identifica el rol del usuario y muestra la interfaz correspondiente.
 
 ### Acceso de recepción
 
 La recepcionista cuenta con funciones para:
 
 - Registrar avisos e indicaciones.
-
 - Comunicar avisos a las educadoras.
-
 - Consultar personas autorizadas para recoger a los menores.
-
 - Consultar información relacionada con los menores.
-
 - Aclarar diferencias de información.
 
 ### Acceso de educadoras
@@ -369,29 +331,46 @@ La recepcionista cuenta con funciones para:
 La educadora cuenta con funciones para:
 
 - Consultar los avisos que le fueron comunicados.
-
 - Visualizar la información del menor relacionada con cada aviso.
-
 - Actualizar la información mostrada mediante la consulta de avisos recibidos.
+
+## 10. Solución rápida de errores
+
+- **PowerShell bloquea `Activate.ps1`:** ejecutar:
+
+  ```powershell
+  Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force
+  ```
+
+  Después volver a ejecutar:
+
+  ```powershell
+  .\.venv\Scripts\Activate.ps1
+  ```
+
+- **Aparece `No module named 'PIL'`:** activar `.venv` y ejecutar:
+
+  ```powershell
+  python -m pip install Pillow
+  ```
+
+- **Aparece `Can't connect to MySQL server`:** revisar que MySQL Server esté iniciado y que `DB_HOST`, `DB_PORT`, `DB_USER` y `DB_PASSWORD` del archivo `.env` sean correctos.
+
+- **`py` o `python` no se reconoce:** cerrar y abrir de nuevo la terminal después de instalar Python y comprobar su instalación.
+
+- **No se encuentra `requirements.txt`:** confirmar que la terminal está ubicada en la carpeta principal `Pequenos_Exploradores`.
 
 ## 11. Casos de uso y funcionalidades
 
 La aplicación incorpora las funciones correspondientes a los casos de uso definidos en la documentación del proyecto.
 
 | Caso de uso | Funcionalidad |
-
 |---|---|
-
 | CU-01 | Registrar avisos e indicaciones. |
-
 | CU-02 | Comunicar avisos de los menores. |
-
 | CU-03 | Consultar avisos recibidos por la educadora. |
-
 | CU-04 | Consultar información de los menores. |
-
 | CU-06 | Consultar personas autorizadas. |
-
 | CU-07 | Aclarar diferencias de información. |
 
 **Funcionamiento de CU-07:**
@@ -402,9 +381,8 @@ Para realizar la revisión puede consultar los antecedentes del menor mediante C
 
 Los resultados posibles son:
 
-- ****Diferencia aclarada:**** cuando se logra determinar cuál información es correcta.
-
-- ****Pendiente de confirmación:**** cuando no existe información suficiente para resolver la diferencia.
+- **Diferencia aclarada:** cuando se logra determinar cuál información es correcta.
+- **Pendiente de confirmación:** cuando no existe información suficiente para resolver la diferencia.
 
 De acuerdo con la trazabilidad del proyecto, CU-07 utiliza información previamente almacenada, pero no contempla guardar un historial independiente de aclaraciones. Por ello, el resultado de la revisión se presenta en la interfaz y los registros originales permanecen sin modificaciones.
 
@@ -415,39 +393,24 @@ La versión actual cuenta con una aplicación de escritorio que integra la conex
 ### Funcionalidades desarrolladas
 
 - Organización del proyecto mediante módulos.
-
 - Conexión entre Python y MySQL.
-
 - Inicio de sesión.
-
 - Creación de cuentas para recepcionistas y educadoras.
-
 - Identificación de roles.
-
 - Interfaz principal de recepción.
-
 - Interfaz de educadoras.
-
 - Registro y comunicación de avisos.
-
 - Consulta de avisos recibidos.
-
 - Consulta de personas autorizadas.
-
 - Consulta de información relacionada con los menores.
-
 - Interfaz para aclarar diferencias de información.
 
 ### Trabajo pendiente y mejoras
 
 - Completar las pruebas de funcionamiento de todos los casos de uso.
-
 - Verificar la persistencia de las operaciones que modifican datos.
-
 - Revisar el manejo de errores y validaciones.
-
 - Continuar ajustando las interfaces conforme a los prototipos de U2-E3.
-
 - Completar las evidencias y documentación de las siguientes etapas.
 
 ## 13. Control de versiones y colaboración
@@ -457,13 +420,9 @@ El proyecto utiliza Git y GitHub para mantener un control de los cambios realiza
 GitHub Desktop facilita la administración del repositorio y permite:
 
 - Consultar archivos modificados.
-
 - Identificar archivos nuevos.
-
 - Crear commits.
-
 - Consultar el historial de versiones.
-
 - Sincronizar los cambios con GitHub.
 
 Cada integrante debe registrar sus modificaciones mediante commits con mensajes descriptivos.
@@ -475,17 +434,14 @@ El archivo `.gitignore` evita incorporar al repositorio archivos temporales, ent
 Entre los archivos que no deben publicarse se encuentran:
 
 - `.env`
-
 - `.venv/`
-
 - `__pycache__/`
-
 - Archivos `.pyc`
+
+**Importante:** cada computadora necesita su propia instalación de Python y MySQL Server, su propio entorno virtual `.venv` y su propio archivo `.env`. No copiar ni compartir contraseñas de otra computadora.
 
 ---
 
-**Proyecto académico: Sistema de Gestión de la Guardería «Pequeños Exploradores».**
-
-**Ingeniería de Software — Unidad 3, Evidencias 1 y 2.**
-
+**Proyecto académico: Sistema de Gestión de la Guardería «Pequeños Exploradores».**  
+**Ingeniería de Software — Unidad 3, Evidencias 1 y 2.**  
 **Equipo 14.**
