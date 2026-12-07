@@ -95,3 +95,26 @@ CREATE TABLE IF NOT EXISTS AutorizacionRetiro (
         FOREIGN KEY (idPersonaAutorizada)
         REFERENCES PersonaAutorizada(idPersonaAutorizada)
 ) ENGINE=InnoDB;
+
+
+-- 9. Historial de aclaraciones de información
+-- U4-E3: Implementación de la mejora OBS-01
+
+CREATE TABLE IF NOT EXISTS Aclaracion (
+    idAclaracion INT AUTO_INCREMENT PRIMARY KEY,
+    idMenor INT NOT NULL,
+    idRecepcionista INT NOT NULL,
+    diferenciaDetectada TEXT NOT NULL,
+    fundamento TEXT NOT NULL,
+    resultado ENUM('aclarada', 'pendiente') NOT NULL,
+    fechaAclaracion DATETIME NOT NULL
+        DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT fk_aclaracion_menor
+        FOREIGN KEY (idMenor)
+        REFERENCES Menor(idMenor),
+
+    CONSTRAINT fk_aclaracion_recepcionista
+        FOREIGN KEY (idRecepcionista)
+        REFERENCES Recepcionista(idRecepcionista)
+) ENGINE=InnoDB;

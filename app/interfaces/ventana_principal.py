@@ -1,4 +1,3 @@
-
 import customtkinter as ctk
 import tkinter as tk
 from pathlib import Path
@@ -13,7 +12,8 @@ from app.services.guarderia_service import (
     comunicar_aviso,
     listar_avisos_por_menor,
     listar_personas_autorizadas,
-    obtener_contexto_aclaracion
+    obtener_contexto_aclaracion,
+    registrar_aclaracion
 )
 
 
@@ -1732,9 +1732,9 @@ class VentanaPrincipal(ctk.CTk):
             contenido,
             text=(
                 "Importante: esta operación no modifica automáticamente "
-                "los registros originales del menor. El resultado se muestra "
-                "en esta ventana; la base de datos actual no contempla guardar "
-                "un historial de aclaraciones."
+                "los registros originales del menor. El resultado de la "
+                "aclaración se almacena en la base de datos junto con "
+                "la recepcionista responsable y la fecha de registro."
             ),
             font=("Arial", 11),
             text_color=COLORES["secundario"],
@@ -1762,6 +1762,8 @@ class VentanaPrincipal(ctk.CTk):
             diferencia = txt_diferencia.get("1.0", "end").strip()
             observaciones = txt_observaciones.get("1.0", "end").strip()
 
+            id_recepcionista = self.usuario.get("idRecepcionista")
+
             if not diferencia:
                 resultado.configure(
                     text="Escriba primero cuál es la diferencia detectada.",
@@ -1781,6 +1783,36 @@ class VentanaPrincipal(ctk.CTk):
                 )
                 return
 
+            if not id_recepcionista:
+                resultado.configure(
+                    text="No fue posible identificar a la recepcionista.",
+                    fg_color="#FADBD8",
+                    text_color=COLORES["texto"]
+                )
+                return
+
+            try:
+
+                id_aclaracion = registrar_aclaracion(
+                    menor["idMenor"],
+                    id_recepcionista,
+                    diferencia,
+                    observaciones,
+                    estado
+                )
+
+            except Exception as error:
+
+                resultado.configure(
+                    text=(
+                        "No fue posible guardar la aclaración.\n"
+                        f"{error}"
+                    ),
+                    fg_color="#FADBD8",
+                    text_color=COLORES["texto"]
+                )
+                return
+
             if estado == "aclarada":
                 texto_resultado = (
                     "RESULTADO: DIFERENCIA ACLARADA\n\n"
@@ -1788,6 +1820,7 @@ class VentanaPrincipal(ctk.CTk):
                     "aclararse con los datos revisados."
                 )
                 color_resultado = COLORES["menta"]
+
             else:
                 texto_resultado = (
                     "RESULTADO: PENDIENTE DE CONFIRMACIÓN\n\n"
@@ -1799,14 +1832,22 @@ class VentanaPrincipal(ctk.CTk):
             resultado.configure(
                 text=(
                     f"{texto_resultado}\n\n"
+                    f"Folio de aclaración: {id_aclaracion}\n\n"
                     f"Diferencia detectada: {diferencia}\n\n"
                     f"Fundamento u observaciones: {observaciones}\n\n"
+                    "La aclaración se guardó correctamente.\n"
                     "Los registros originales permanecen sin cambios."
                 ),
                 fg_color=color_resultado,
                 text_color=COLORES["texto"],
                 justify="left"
             )
+
+            for boton in botones_resultado.winfo_children():
+                boton.configure(state="disabled")
+
+            txt_diferencia.configure(state="disabled")
+            txt_observaciones.configure(state="disabled")
 
         botones_resultado = ctk.CTkFrame(
             contenido,

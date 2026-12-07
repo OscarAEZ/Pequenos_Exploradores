@@ -322,3 +322,60 @@ def obtener_contexto_aclaracion(id_menor):
         "tutores": tutores,
         "avisos": avisos
     }
+
+
+# --------------------------------------------------
+# CU-07: REGISTRAR HISTORIAL DE ACLARACIONES
+# U4-E3: Implementación de la mejora OBS-01
+# --------------------------------------------------
+
+def registrar_aclaracion(
+    id_menor,
+    id_recepcionista,
+    diferencia,
+    fundamento,
+    resultado
+):
+
+    diferencia = (diferencia or "").strip()
+    fundamento = (fundamento or "").strip()
+
+    if not diferencia:
+        raise ValueError(
+            "Escribe la diferencia detectada."
+        )
+
+    if not fundamento:
+        raise ValueError(
+            "Escribe el fundamento de la revisión."
+        )
+
+    if resultado not in ("aclarada", "pendiente"):
+        raise ValueError(
+            "El resultado de la aclaración no es válido."
+        )
+
+    with sesion_bd() as (conexion, cursor):
+
+        cursor.execute("""
+            INSERT INTO Aclaracion (
+                idMenor,
+                idRecepcionista,
+                diferenciaDetectada,
+                fundamento,
+                resultado
+            )
+            VALUES (%s, %s, %s, %s, %s)
+        """, (
+            id_menor,
+            id_recepcionista,
+            diferencia,
+            fundamento,
+            resultado
+        ))
+
+        id_aclaracion = cursor.lastrowid
+
+        conexion.commit()
+
+        return id_aclaracion
